@@ -1,0 +1,14 @@
+name = "erdos-1047"
+version = "0.1.0"
+defaultTargets = ["erdos-1047"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+# Exact rev of the Mathlib checkout already built on this cell by the
+# sibling erdos-514 project (its inputRev was "v4.35.0-rc2"), so a future
+# `lake build` here can reuse those oleans instead of rebuilding Mathlib.
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[lean_lib]]
+name = "Erdos1047"

@@ -1,0 +1,23 @@
+# Palomar-style formalization metadata (DRAFT — not submitted, no entry exists).
+# Mirrors the layout of other Palomar entries (cf. the Anning–Erdős entry
+# PALOMAR-2026-11-09-000002). Fill in the repository/commit once Sven taps
+# a submission; the statement file is Challenge.lean, the proof file is
+# Solution.lean, both currently sorry-marked.
+formalization:
+  problem: erdos_1047
+  source: google-deepmind/formal-conjectures
+  statement_file: Challenge.lean
+  proof_file: Solution.lean
+  lean_version: leanprover/lean4:v4.35.0-rc2
+  mathlib_version: v4.35.0
+  theorems:
+    - Erdos1047Solution.erdos_1047_variants_goodman
+  permitted_axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  status: draft-scaffold
+  notes: >
+    Goodman variant first (explicit numbers). Pommerenke, referee-bridge,
+    and goodman_simple_roots follow. The main theorem erdos_1047 is NOT a
+    target: it already has a complete Lean proof (plby/lean-proofs).
