@@ -1,23 +1,152 @@
-# Palomar-style formalization metadata (DRAFT — not submitted, no entry exists).
-# Mirrors the layout of other Palomar entries (cf. the Anning–Erdős entry
-# PALOMAR-2026-11-09-000002). Fill in the repository/commit once Sven taps
-# a submission; the statement file is Challenge.lean, the proof file is
-# Solution.lean, both currently sorry-marked.
-formalization:
-  problem: erdos_1047
-  source: google-deepmind/formal-conjectures
-  statement_file: Challenge.lean
-  proof_file: Solution.lean
-  lean_version: leanprover/lean4:v4.35.0-rc2
-  mathlib_version: v4.35.0
-  theorems:
-    - Erdos1047Solution.erdos_1047_variants_goodman
-  permitted_axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
-  status: draft-scaffold
-  notes: >
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+# DRAFT — Erdős 1047, Goodman variant first. Scaffold only (2026-12-07).
+# Solution.lean is sorry-marked TODOs; nothing here is Lean-checked yet.
+# Do NOT submit to Palomar until sorry_count is 0 and CI is green.
+# sorry_count counts the SOLUTION path only (16); Challenge.lean carries its
+# 4 sorry placeholders by design and is excluded, matching the 1168/291
+# convention. No submission or PR without Sven's tap.
+
+project:
+  name: "Erdős Problem 1047: non-convex components of polynomial sublevel sets (Goodman variant)"
+  description: >-
+    Lean formalization of Goodman's [Go66] example: one of the three
+    components of {z : |(z²+1)(z−2)²| < 5^{3/2}/4} is not convex. The proof
+    route is an exact rational non-convexity witness (p, q in the strict
+    sublevel set, midpoint outside) plus a barrier-line / component-count
+    argument following plby/lean-proofs Erdos1047.lean. This is a
+    formalization of a known classical result, NOT a new theorem. The
+    Pommerenke, referee-bridge, and goodman_simple_roots variants follow
+    the same package. The main theorem erdos_1047 is NOT a target: it
+    already has a complete Lean proof (plby/lean-proofs).
+  authors:
+    - "Sven Hardy Benson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.CV", "math.CO"]
+  msc2020: ["30C10", "30D99"]
+
+sources:
+  - title: "Erdős Problem #1047"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "site maintainer"
+    id: "https://www.erdosproblems.com/1047"
+    type: "web page"
+    location: "https://www.erdosproblems.com/1047"
+    relationship: "background"
+    note: "Problem statement; the Goodman variant is the first target here."
+    author_endorsement: "not-contacted"
+  - title: "A note on sublevel sets of polynomials"
+    authors: ["A. W. Goodman"]
+    id: "Go66"
+    type: "article"
+    relationship: "formalizes"
+    note: "Goodman's example: f(z) = (z²+1)(z−2)² has a non-convex sublevel-set component."
+    author_endorsement: "n/a"
+  - title: "On the sublevel sets of polynomials"
+    authors: ["Ch. Pommerenke"]
+    id: "Po61"
+    type: "article"
+    relationship: "formalizes"
+    note: "Pommerenke variant: for large k and a near (1 + 1/k) k^{1/(k+1)}, the sublevel set of z^k (z − a) at level 1 has two components, the 0-component non-convex."
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/plby/lean-proofs"
+    relationship: "builds-on"
+    note: >-
+      plby/lean-proofs Erdos1047.lean proves the referee variant in a
+      different formulation (segments in the sublevel set, root-image
+      components, non-strict set at rational level). The Goodman proof
+      technique here follows the same segment + connected-component
+      machinery. The main theorem erdos_1047 already has its formal_proof
+      link to plby and is NOT duplicated here.
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      Statements copied verbatim from FormalConjectures/ErdosProblems/1047.lean
+      (fc commit 599cfdfc), where all four variants are unlinked sorries.
+
+status:
+  scope: >-
     Goodman variant first (explicit numbers). Pommerenke, referee-bridge,
     and goodman_simple_roots follow. The main theorem erdos_1047 is NOT a
     target: it already has a complete Lean proof (plby/lean-proofs).
+    The one genuinely new piece of work so far is the exact rational
+    non-convexity witness for Goodman's polynomial, found by numerical
+    search and verified by exact rational arithmetic (Python fractions,
+    2026-12-07): f(z) = (z²+1)(z−2)², c = 5^{3/2}/4, c² = 125/16;
+    p = (11/20, −1/2), q = (23/20, −13/20) in the strict sublevel set,
+    midpoint m = (17/20, −23/40) outside it. The witness lemmas, the
+    segment lemmas, and the component count are all still sorry-marked
+    TODOs in Solution.lean. Nothing Lean-checked yet.
+  sorry_count: 16
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Muse Spark"]
+      framework: "n/a"
+      tool_setup: "AI-assisted Lean development; Palomar-style scaffold."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Classical result (Goodman 1966); no mathematical priority claim.
+    Standalone mechanical verification and human source review must be
+    completed before submission.
+
+fidelity:
+  divergences: >-
+    Same statements as fc 1047.lean variants at fc commit 599cfdfc.
+    Solution states the Goodman theorem via its own goodmanSet /
+    goodmanPoly / goodmanLevel definitions, definitionally equal to the
+    Challenge statement with the polynomial and level inlined. OPEN
+    PACKAGING QUESTION (see fixes README): Challenge uses namespace
+    Erdos1047Challenge while Solution uses Erdos1047Solution, so the
+    full theorem names differ by namespace prefix; the comparator entry
+    lists the Challenge names.
+
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "No external review asserted. Draft only; no CI run yet."
+
+alignment:
+  namespace: "Erdos1047Challenge"
+  statements:
+    - source: "Goodman [Go66]; Formal Conjectures 1047, goodman variant"
+      lean: "Erdos1047Challenge.erdos_1047_variants_goodman"
+      module: "Challenge"
+      status: "in-progress"
+      note: "First target; Solution carries the exact rational witness and the barrier/segment lemmas as sorry-marked TODOs."
+    - source: "Pommerenke [Po61]; Formal Conjectures 1047, pommerenke variant"
+      lean: "Erdos1047Challenge.erdos_1047_variants_pommerenke"
+      module: "Challenge"
+      status: "in-progress"
+      note: "Second burner; asymptotic family argument, harder than Goodman."
+    - source: "Goodman [Go66]; Formal Conjectures 1047, referee variant"
+      lean: "Erdos1047Challenge.erdos_1047_variants_referee"
+      module: "Challenge"
+      status: "in-progress"
+      note: "Mathematics proved by plby in a different formulation; the bridge to this exact fc statement is the remaining work."
+    - source: "Goodman [Go66]; Formal Conjectures 1047, goodman_simple_roots variant"
+      lean: "Erdos1047Challenge.erdos_1047_variants_goodman_simple_roots"
+      module: "Challenge"
+      status: "in-progress"
+      note: "Explicit degree-4 simple-roots polynomial must be extracted from [Go66] first; do not guess it."
+
+acknowledgements: >-
+  A. W. Goodman and Ch. Pommerenke for the mathematics; plby for the
+  existing Lean formalization of the referee variant and the proof
+  technique; The Formal Conjectures Authors for the statements; Mathlib.
